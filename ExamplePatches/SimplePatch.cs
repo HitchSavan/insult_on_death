@@ -3,7 +3,7 @@ using HarmonyLib;
 using SPT.Reflection.Patching;
 using System.Reflection;
 
-namespace SPTClientModExamples.ExamplePatches
+namespace DeathInsult.ExamplePatches
 {
     internal class SimplePatch : ModulePatch // all patches must inherit ModulePatch
     {
@@ -47,7 +47,26 @@ namespace SPTClientModExamples.ExamplePatches
         {
             // code in Postfix() method runs AFTER the original code is executed
         }
+    }
 
-        // uncomment the 'new SimplePatch().Enable();' line in your Plugin.cs script to enable this patch.
+    internal class DeathScreenPatch : ModulePatch // all patches must inherit ModulePatch
+    {
+        protected override MethodBase GetTargetMethod()
+        {
+            return AccessTools.Method(typeof(Player), nameof(Player.OnGameSessionEnd));
+        }
+
+        [PatchPrefix]
+        static bool Prefix()
+        {
+            Plugin.LogSource.LogError("You have died");
+            return true;
+        }
+
+        [PatchPostfix]
+        static void Postfix()
+        {
+            Plugin.LogSource.LogError("Exit screen");
+        }
     }
 }
