@@ -85,6 +85,12 @@ namespace DeathInsult
             DirectoryInfo d = new(Asset("videos"));
             List<FileInfo> videoFiles = [.. d.GetFiles("*.mp4")];
 
+            if (videoFiles.IsNullOrEmpty())
+            {
+                LogSource.LogDebug("video folder is empty, skipping");
+                return;
+            }
+
             int index = random.Next(videoFiles.Count);
             string videoFilePath = videoFiles[index].FullName;
 
