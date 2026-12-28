@@ -11,9 +11,9 @@ using System.Collections;
 namespace DeathInsult
 {
     [BepInPlugin("com.hitchsavan.deathinsult", "DeathInsult", "1.0.0")]
-    public class Plugin : BaseUnityPlugin
+    public class DeathScreenPlugin : BaseUnityPlugin
     {
-        private static Plugin _instance;
+        private static DeathScreenPlugin _instance;
         public static ManualLogSource LogSource;
         public event Action OnVideoFinished;
         [SerializeField] private float fadeInDuration = 0.5f;
@@ -49,7 +49,7 @@ namespace DeathInsult
             {
                 var go = new GameObject("SPT_FullscreenVideoRunner");
                 DontDestroyOnLoad(go);
-                _instance = go.AddComponent<Plugin>();
+                _instance = go.AddComponent<DeathScreenPlugin>();
             }
             if (onFinished != null)
             {

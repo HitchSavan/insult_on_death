@@ -1,19 +1,23 @@
-SPTClientModExamples
+# DeathInsult
 
-Use this template to create your own client mods!
+> _Shitpost mod inspired by a bit from the great video of Кос (<https://youtu.be/p4DIL4QXNI0?t=3218>) ((go take a look if you like video essay type ramblings in russian))_
 
-1. Click the green **Use this template** > **Create a new repository** button at the top right of this page
-2. Use something like GitBash to clone your new repo into a folder on your computer (https://git-scm.com/downloads) or download it manually with **Code > Download ZIP**
-   * Make sure you are cloning **YOUR** new repo, not the example repo itself
-3. Rename the following from _SPTClientModExamples_ to your new mod name:
-    * Folder the project is in
-    * **.csproj** file
-    * **.sln** file
-4. Open the **.sln** file with a text editor, CTRL+F for _SPTClientModExamples_ and replace it with your new mod name
-5. Open the **.csproj** file with a text editor, CTRL+F for _SPTClientModExamples_ and replace it with your new mod name
-6. Open your solution by double clicking your **.sln** file, double click **Plugin.cs**
-7. Press CTRL + Shift + F, click Replace in Files
-    * make sure **Look in** is set to **Entire solution**
-    * in Find field, enter: _SPTClientModExamples_
-    * in Replace field, enter your new mod name
-    * click Replace All in bottom right, click yes if prompted
+Depression? Sad because your wife left you? Or you have no money for rent and you being evicted? Or maybe you not mad enough after dying in Tarkov raid?  
+Worry not! This mod can solve at least the latter one of your problems and maybe worsen the others.  
+It plays a video of your choosing when you die in raid. Thats it, very simple and barebones.
+
+Features:
+
+- video is picked by random from the mod's video folder by deafult;
+- you can choose a single video to always play upon death;
+- you can replace/add your own videos to the mod's video folder (BepInEx\\plugins\\deathInsult\\videos\\)
+
+Default videos are taken directly from the idea in Кос's video - where Трахтынберг (i'm not gonna even try to write this in english) bullies you for your bad play. And that is literally the name of the source video:
+
+<iframe width="560" height="315"
+  src="https://youtu.be/FdmsevEh6gQ"
+  title="YouTube video player"
+  frameborder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  allowfullscreen>
+</iframe>
