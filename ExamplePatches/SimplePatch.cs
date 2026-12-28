@@ -57,9 +57,21 @@ namespace DeathInsult.ExamplePatches
         }
 
         [PatchPrefix]
-        static bool Prefix()
+        static bool Prefix(ExitStatus exitStatus, float pastTime, string locationId, string exitName)
         {
-            Plugin.LogSource.LogError("You have died");
+            Plugin.LogSource.LogInfo($"Raid finished {exitStatus}");
+            if (exitStatus == ExitStatus.Killed ||
+                exitStatus == ExitStatus.Left ||
+                exitStatus == ExitStatus.MissingInAction)
+            {
+                Plugin.LogSource.LogDebug("You have died bro, not cool");
+                Plugin.Play();
+                Plugin.LogSource.LogDebug("end video");
+            }
+            else
+            {
+                Plugin.LogSource.LogDebug("You have not died bro, cool");
+            }
             return true;
         }
 
