@@ -13,11 +13,4 @@ Features:
 - you can replace/add your own videos to the mod's video folder (BepInEx\\plugins\\deathInsult\\videos\\)
 
 Default videos are taken directly from the idea in Кос's video - where Трахтынберг (i'm not gonna even try to write this in english) bullies you for your bad play. And that is literally the name of the source video:
-
-<iframe width="560" height="315"
-  src="https://youtu.be/FdmsevEh6gQ"
-  title="YouTube video player"
-  frameborder="0"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-  allowfullscreen>
-</iframe>
+<https://www.youtube.com/embed/FdmsevEh6gQ>
