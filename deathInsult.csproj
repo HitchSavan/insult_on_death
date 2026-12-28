@@ -114,5 +114,13 @@
     <Target Name="PostBuild" AfterTargets="PostBuildEvent">
         <Exec Command="if not exist &quot;$(BepInExDir)\plugins\deathInsult&quot; mkdir &quot;$(BepInExDir)\plugins\deathInsult&quot;" />
         <Exec Command="copy &quot;$(TargetPath)&quot; &quot;$(BepInExDir)\plugins\deathInsult\$(TargetFileName)&quot;" />
+
+        <Exec Command="if not exist &quot;$(BepInExDir)\plugins\deathInsult\videos&quot; mkdir &quot;$(BepInExDir)\plugins\deathInsult\videos&quot;" />
+        <ItemGroup>
+            <FilesToCopy Include=".\videos\**\*" />
+        </ItemGroup>
+        <Copy SourceFiles="@(FilesToCopy)"
+        DestinationFiles="@(FilesToCopy->'$(BepInExDir)\plugins\deathInsult\videos\%(RecursiveDir)%(Filename)%(Extension)')"
+        SkipUnchangedFiles="true" />
     </Target>
 </Project>
