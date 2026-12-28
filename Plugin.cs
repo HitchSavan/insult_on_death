@@ -7,6 +7,7 @@ using UnityEngine.Video;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using BepInEx.Configuration;
 
 
 namespace DeathInsult
@@ -16,6 +17,9 @@ namespace DeathInsult
     {
         private static DeathScreenPlugin _instance;
         public static ManualLogSource LogSource;
+
+        private ConfigEntry<bool> configIsEnabled;
+
         public event Action OnVideoFinished;
         [SerializeField] private float fadeInDuration = 0.5f;
 
@@ -34,6 +38,11 @@ namespace DeathInsult
         private void Awake()
         {
             _instance = this;
+
+            configIsEnabled = Config.Bind("General",
+                                          "Is this mod active",
+                                          true,
+                                          "Enables this mod");
 
             LogSource = Logger;
             LogSource.LogInfo("plugin loaded!");
@@ -66,6 +75,11 @@ namespace DeathInsult
 
         private void PlayVideo()
         {
+            if (!configIsEnabled.Value)
+            {
+                LogSource.LogDebug("mod is disabled, skipping");
+                return;
+            }
             var random = new System.Random();
 
             DirectoryInfo d = new(Asset("videos"));
