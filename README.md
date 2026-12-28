@@ -9,7 +9,7 @@ It plays a video of your choosing when you die in raid. Thats it, very simple an
 Features:
 
 - video is picked by random from the mod's video folder by deafult;
-- you can choose a single video to always play upon death;
+- TODO (not yet implemented): _you can choose a single video to always play upon death_;
 - you can replace/add your own videos to the mod's video folder (BepInEx\\plugins\\deathInsult\\videos\\)
 
 Default videos are taken directly from the idea in Кос's video - where Трахтынберг (i'm not gonna even try to write this in english) bullies you for your bad play. And that is literally the name of the source video:

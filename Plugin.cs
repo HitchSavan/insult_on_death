@@ -6,6 +6,7 @@ using UnityEngine.UI;
 using UnityEngine.Video;
 using System;
 using System.Collections;
+using System.Collections.Generic;
 
 
 namespace DeathInsult
@@ -27,7 +28,6 @@ namespace DeathInsult
         private float previousTimeScale = 1f;
         private bool isPlaying = false;
 
-        [SerializeField] private string fileName = "trax_3.mp4"; // TODO: change to folder from F12 settings/single file
         static string Asset(string name) => Path.Combine(ModDirectory, name);
         public static string ModDirectory { get; private set; }
 
@@ -40,7 +40,7 @@ namespace DeathInsult
 
             ModDirectory = Path.GetDirectoryName(Info.Location);
 
-            new ExamplePatches.DeathScreenPatch().Enable();
+            new Patches.DeathScreenPatch().Enable();
         }
 
         public static void Play(Action onFinished = null)
@@ -53,12 +53,11 @@ namespace DeathInsult
             }
             if (onFinished != null)
             {
-                Action handler = null;
-                handler = () =>
+                void handler()
                 {
                     _instance.OnVideoFinished -= handler;
                     onFinished();
-                };
+                }
                 _instance.OnVideoFinished += handler;
             }
 
@@ -67,11 +66,17 @@ namespace DeathInsult
 
         private void PlayVideo()
         {
-            string relativeFilePath = Path.Combine("videos", fileName); // TODO: change to folder from F12 settings
+            var random = new System.Random();
+
+            DirectoryInfo d = new(Asset("videos"));
+            List<FileInfo> videoFiles = [.. d.GetFiles("*.mp4")];
+
+            int index = random.Next(videoFiles.Count);
+            string videoFilePath = videoFiles[index].FullName;
+
             LogSource.LogDebug($"dll location {ModDirectory}");
-            LogSource.LogDebug($"loading video path {relativeFilePath}");
-            LogSource.LogDebug($"full video location {Asset(relativeFilePath)}");
-            string videoFilePath = Asset(relativeFilePath);
+            LogSource.LogDebug($"loading video path {videoFiles[index].Name}");
+            LogSource.LogDebug($"full video location {Asset(videoFiles[index].Name)}");
             if (!File.Exists(videoFilePath))
             {
                 LogSource.LogError($"video file not found: {videoFilePath}");
@@ -190,11 +195,8 @@ namespace DeathInsult
 
             Time.timeScale = previousTimeScale;
 
-            if (videoPlayer != null)
-            {
-                videoPlayer.Stop();
-                videoPlayer = null;
-            }
+            videoPlayer?.Stop();
+            videoPlayer = null;
 
             if (renderTexture != null)
             {

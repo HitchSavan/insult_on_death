@@ -3,7 +3,7 @@ using HarmonyLib;
 using SPT.Reflection.Patching;
 using System.Reflection;
 
-namespace DeathInsult.ExamplePatches
+namespace DeathInsult.Patches
 {
     internal class DeathScreenPatch : ModulePatch // all patches must inherit ModulePatch
     {
@@ -34,7 +34,7 @@ namespace DeathInsult.ExamplePatches
         [PatchPostfix]
         static void Postfix()
         {
-            DeathScreenPlugin.LogSource.LogError("Exit screen");
+            DeathScreenPlugin.LogSource.LogDebug("postFix");
         }
     }
 }
