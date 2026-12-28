@@ -2,14 +2,14 @@
 
     <PropertyGroup>
         <SPTDir>..\..</SPTDir>
-        <ManagedDir>S:\Games\SPT_4_1\EscapeFromTarkov_Data\Managed</ManagedDir>
+        <ManagedDir>D:\projects\SPT_modding\SPT\EscapeFromTarkov_Data\Managed</ManagedDir>
         <BepInExDir>$(SPTDir)\BepInEx</BepInExDir>
 
         <TargetFramework>net472</TargetFramework>
         <RootNamespace>DeathInsult</RootNamespace>
         <Nullable>disable</Nullable>
-        <Authors>SPT</Authors>
-        <AssemblyVersion>1.7.0</AssemblyVersion>
+        <Authors>hitchsavan</Authors>
+        <AssemblyVersion>1.0.1</AssemblyVersion>
         <FileVersion>$(AssemblyVersion)</FileVersion>
         <Configurations>Debug;Release;Package</Configurations>
         <Version>$(AssemblyVersion)</Version>

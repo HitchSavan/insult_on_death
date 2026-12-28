@@ -12,7 +12,7 @@ using BepInEx.Configuration;
 
 namespace DeathInsult
 {
-    [BepInPlugin("com.hitchsavan.deathinsult", "DeathInsult", "1.0.0")]
+    [BepInPlugin("com.hitchsavan.deathinsult", "DeathInsult", "1.0.1")]
     public class DeathScreenPlugin : BaseUnityPlugin
     {
         private static DeathScreenPlugin _instance;
