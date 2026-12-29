@@ -1,6 +1,6 @@
 ﻿using EFT;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using System.Reflection;
 
 namespace DeathInsult.Patches
@@ -13,7 +13,7 @@ namespace DeathInsult.Patches
         }
 
         [PatchPrefix]
-        static bool Prefix(ExitStatus exitStatus, float pastTime, string locationId, string exitName)
+        static bool Prefix(ExitStatus exitStatus, Player __instance)
         {
             DeathScreenPlugin.LogSource.LogInfo($"Raid finished {exitStatus}");
             if (exitStatus == ExitStatus.Killed ||
@@ -21,20 +21,13 @@ namespace DeathInsult.Patches
                 exitStatus == ExitStatus.MissingInAction)
             {
                 DeathScreenPlugin.LogSource.LogDebug("You have died bro, not cool");
-                DeathScreenPlugin.Play();
-                DeathScreenPlugin.LogSource.LogDebug("end video");
+                __instance.gameObject.AddComponent<DeathInsultComponent>();
             }
             else
             {
                 DeathScreenPlugin.LogSource.LogDebug("You have not died bro, cool");
             }
             return true;
-        }
-
-        [PatchPostfix]
-        static void Postfix()
-        {
-            DeathScreenPlugin.LogSource.LogDebug("postFix");
         }
     }
 }
