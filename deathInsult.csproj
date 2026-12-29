@@ -2,7 +2,7 @@
 
     <PropertyGroup>
         <SPTDir>..\..</SPTDir>
-        <ManagedDir>D:\projects\SPT_modding\SPT\EscapeFromTarkov_Data\Managed</ManagedDir>
+        <ManagedDir>$(SPTDir)\EscapeFromTarkov_Data\Managed</ManagedDir>
         <BepInExDir>$(SPTDir)\BepInEx</BepInExDir>
 
         <TargetFramework>net472</TargetFramework>
